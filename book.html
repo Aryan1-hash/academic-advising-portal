@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Book an appointment with an academic advisor.">
     <title>Book | Academic Advising Portal</title>
     <link rel="stylesheet" href="css/style.css">
     <script src="js/script.js"></script>
@@ -24,66 +25,83 @@
 
     <main>
         <h1>Book an Appointment</h1>
+        <p class="muted">Fill in your details and pick a time. All fields are required.</p>
 
-        <form>
-            <label for="studentName">Full Name</label>
-            <input type="text" id="studentName" placeholder="Your name" required>
+        <div class="book-layout">
 
-            <label for="regNo">Registration Number</label>
-            <input type="text" id="regNo" placeholder="8 digits" maxlength="8" required>
+            <!-- ===== Booking form ===== -->
+            <section class="card">
+                <form>
+                    <label for="studentName">Full Name</label>
+                    <input type="text" id="studentName" placeholder="e.g. Aryan Kumar" required>
 
-            <label for="advisor">Advisor</label>
-            <select id="advisor" required>
-                <option value="">-- Select --</option>
-                <option>Dr. Neha Sharma</option>
-                <option>Prof. Rahul Verma</option>
-                <option>Dr. Priya Mehta</option>
-                <option>Prof. Amit Singh</option>
-                <option>Dr. Kavya Iyer</option>
-            </select>
+                    <label for="regNo">Registration Number</label>
+                    <input type="text" id="regNo" placeholder="8 digits, e.g. 12345678" maxlength="8" required>
 
-            <label for="apptDate">Date</label>
-            <input type="date" id="apptDate" required>
+                    <label for="advisor">Advisor</label>
+                    <select id="advisor" required>
+                        <option value="">-- Select an advisor --</option>
+                        <option>Dr. Neha Sharma</option>
+                        <option>Prof. Rahul Verma</option>
+                        <option>Dr. Priya Mehta</option>
+                        <option>Prof. Amit Singh</option>
+                        <option>Dr. Kavya Iyer</option>
+                    </select>
 
-            <label for="apptTime">Time</label>
-            <input type="time" id="apptTime" required>
+                    <div class="row">
+                        <div>
+                            <label for="apptDate">Date</label>
+                            <input type="date" id="apptDate" required>
+                        </div>
+                        <div>
+                            <label for="apptTime">Time</label>
+                            <input type="time" id="apptTime" min="09:00" max="17:00" required>
+                        </div>
+                    </div>
 
-            <label for="reason">Reason</label>
-            <select id="reason">
-                <option>Course registration</option>
-                <option>Backlog</option>
-                <option>Attendance</option>
-                <option>Career guidance</option>
-            </select>
+                    <label for="reason">Reason</label>
+                    <select id="reason">
+                        <option>Course registration</option>
+                        <option>Backlog</option>
+                        <option>Attendance</option>
+                        <option>Career guidance</option>
+                    </select>
 
-            <button type="button" class="btn" onclick="bookAppointment()">Book Appointment</button>
-        </form>
+                    <button type="button" class="btn" onclick="bookAppointment()">Book Appointment</button>
+                </form>
 
-        <!-- JavaScript shows the result here -->
-        <p id="message"></p>
+                <!-- JavaScript shows the success or error message here -->
+                <div id="message"></div>
+            </section>
 
-        <h2>My Appointments</h2>
-        <div class="table-wrap">
-            <table>
-                <thead>
-                    <tr>
-                        <th>ID</th>
-                        <th>Name</th>
-                        <th>Advisor</th>
-                        <th>Date</th>
-                        <th>Time</th>
-                    </tr>
-                </thead>
-                <tbody id="appointmentRows">
-                    <tr><td colspan="5">No appointments yet.</td></tr>
-                </tbody>
-            </table>
+            <!-- ===== My appointments ===== -->
+            <section class="card">
+                <h2>My Appointments <span id="count" class="badge">0</span></h2>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Advisor</th>
+                                <th>Date</th>
+                                <th>Time</th>
+                            </tr>
+                        </thead>
+                        <tbody id="appointmentRows">
+                            <tr><td colspan="4" class="empty">No appointments yet.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <button type="button" class="btn btn-outline" onclick="cancelLast()">Cancel Last Booking</button>
+                <p class="muted small">Bookings are cleared when the page is refreshed.</p>
+            </section>
+
         </div>
     </main>
 
     <footer>
-        <p>&copy; 2026 Academic Advising Portal &middot; CSE326 Project</p>
-        <p>Made by Member 1, Member 2 and Member 3</p>
+        <p>&copy; 2026 Academic Advising Portal &middot; CSE326 Internet Programming</p>
+        <p>Team: Aryan &middot; Arya Kumari &middot; Sneha Sinha</p>
     </footer>
 
 </body>
