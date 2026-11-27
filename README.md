@@ -47,8 +47,8 @@ js/script.js     Booking logic and theme switch
 Open the live site, or download the repository and open `index.html` in any browser.
 
 ## Team and contributions
-| Member | Contribution |
-|---|---|
-| Aryan | Home page, Advisors page, README, GitHub repository and GitHub Pages hosting |
-| Sneha Sinha | Booking page and JavaScript (validation, booking, cancel, double-booking check) |
-| Arya Kumari | CSS styling: dark/light theme, layout, responsive design |
+| Member | GitHub | Contribution |
+|---|---|---|
+| Aryan | [@Aryan1-hash](https://github.com/Aryan1-hash) | Home page, Advisors page, README, GitHub repository and GitHub Pages hosting |
+| Sneha Sinha | [@snehasinha4759-pixel](https://github.com/snehasinha4759-pixel) | Booking page and JavaScript (validation, booking, cancel, double-booking check) |
+| Arya Kumari | [@Arya-kumari65](https://github.com/Arya-kumari65) | CSS styling: dark/light theme, layout, responsive design |
