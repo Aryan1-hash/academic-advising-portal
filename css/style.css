@@ -1,0 +1,327 @@
+/* ===== Academic Advising Portal - dark theme with orange accent ===== */
+
+/* CSS variables */
+:root {
+    --bg: #0a0a0a;
+    --surface: #171717;
+    --border: #262626;
+    --text: #fafafa;
+    --muted: #a3a3a3;
+    --primary: #f97316;
+    --footer: #111111;
+    --hover: #1f1f1f;
+    --success: #4ade80;
+    --error: #f87171;
+    --radius: 6px;
+    color-scheme: dark;   /* makes date/time pickers dark too */
+}
+
+/* Light theme: JavaScript adds class="light" to <body>,
+   and these variables replace the dark ones */
+body.light {
+    --bg: #f8fafc;
+    --surface: #ffffff;
+    --border: #e2e8f0;
+    --text: #0f172a;
+    --muted: #64748b;
+    --primary: #c2410c;
+    --footer: #f1f5f9;
+    --hover: #fff7ed;
+    --success: #15803d;
+    --error: #b91c1c;
+    color-scheme: light;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Inter, "Segoe UI", Arial, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+}
+
+a {
+    color: var(--primary);
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+h1 {
+    font-size: 40px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    margin-bottom: 12px;
+}
+
+h2 {
+    font-size: 20px;
+    margin: 32px 0 12px;
+}
+
+.muted {
+    color: var(--muted);
+    margin-bottom: 20px;
+}
+
+/* ===== Header (Flexbox) ===== */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 5%;
+    background-color: var(--bg);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+}
+
+.logo:hover {
+    text-decoration: none;
+}
+
+/* orange letter boxes */
+.logo .box {
+    display: inline-block;
+    width: 22px;
+    height: 22px;
+    margin-right: 3px;
+    background-color: var(--primary);
+    color: var(--bg);
+    font-weight: 800;
+    text-align: center;
+    line-height: 22px;
+}
+
+.logo-text {
+    color: var(--primary);
+    letter-spacing: 1px;
+    font-weight: 600;
+    margin-left: 4px;
+}
+
+nav a {
+    color: var(--muted);
+    font-weight: 600;
+    margin-left: 20px;
+    padding-bottom: 6px;
+}
+
+nav a:hover {
+    color: var(--text);
+    text-decoration: none;
+}
+
+/* current page: white text + orange underline */
+nav a.active {
+    color: var(--text);
+    border-bottom: 2px solid var(--primary);
+}
+
+/* Dark / light switch button */
+.theme-btn {
+    margin-left: 20px;
+    padding: 6px 12px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    cursor: pointer;
+}
+
+.theme-btn:hover {
+    border-color: var(--primary);
+}
+
+/* ===== Main area ===== */
+main {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 48px 20px;
+}
+
+/* ===== Home page ===== */
+.hero h1 {
+    font-size: 60px;
+    line-height: 1;
+    letter-spacing: -2px;
+}
+
+.hero p {
+    color: var(--muted);
+    font-size: 18px;
+    max-width: 560px;
+    margin-bottom: 24px;
+}
+
+.stats {
+    display: flex;
+    gap: 40px;
+    margin: 48px 0;
+}
+
+.stats p {
+    color: var(--muted);
+}
+
+.stats strong {
+    color: var(--text);
+    font-size: 32px;
+    margin-right: 6px;
+}
+
+/* bordered list like a menu */
+.list-box {
+    list-style-position: inside;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+.list-box li {
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--border);
+}
+
+.list-box li:last-child {
+    border-bottom: none;
+}
+
+/* ===== Button ===== */
+.btn {
+    display: inline-block;
+    padding: 10px 22px;
+    background-color: var(--primary);
+    color: var(--bg);
+    font-size: 16px;
+    font-weight: 700;
+    border: none;
+    border-radius: var(--radius);
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+
+.btn:hover {
+    opacity: 0.85;
+    text-decoration: none;
+}
+
+/* ===== Form ===== */
+form {
+    display: flex;
+    flex-direction: column;
+    max-width: 480px;
+}
+
+label {
+    color: var(--muted);
+    font-size: 14px;
+    margin: 12px 0 4px;
+}
+
+input,
+select {
+    padding: 10px 12px;
+    font-size: 16px;
+    color: var(--text);
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+input:focus,
+select:focus {
+    outline: 2px solid var(--primary);
+}
+
+form .btn {
+    margin-top: 20px;
+    align-self: flex-start;
+}
+
+#message {
+    margin-top: 16px;
+    font-weight: 600;
+}
+
+/* classes added by JavaScript */
+.success {
+    color: var(--success);
+}
+
+.error {
+    color: var(--error);
+}
+
+/* ===== Table ===== */
+.table-wrap {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+}
+
+th,
+td {
+    padding: 12px 14px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+}
+
+th {
+    color: var(--muted);
+    font-size: 13px;
+    text-transform: uppercase;
+}
+
+tbody tr:hover {
+    background-color: var(--hover);
+}
+
+/* ===== Footer ===== */
+footer {
+    text-align: center;
+    padding: 24px;
+    color: var(--muted);
+    background-color: var(--footer);
+    font-size: 14px;
+}
+
+/* ===== Mobile ===== */
+@media (max-width: 600px) {
+    header {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    nav a,
+    .theme-btn {
+        margin: 0 8px;
+    }
+
+    .logo-text {
+        font-size: 13px;
+    }
+
+    .hero h1 {
+        font-size: 40px;
+    }
+
+    .stats {
+        flex-direction: column;
+        gap: 8px;
+    }
+}
